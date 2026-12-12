@@ -6,7 +6,18 @@ const TITLE_ID = 'writeup-title'
 
 export default function WriteupModal({ writeup, onClose }) {
   const dialogRef = useRef(null)
-  const [state, setState] = useState({ status: 'idle', text: '', error: null })
+  const [result, setResult] = useState(null)
+
+  // Estado derivado: usa o cache ou o resultado já buscado para o write-up atual.
+  const cached = writeup ? cache.get(writeup.path) : null
+  const current =
+    writeup && result?.path === writeup.path
+      ? result
+      : cached
+        ? { path: writeup.path, status: 'ready', text: cached }
+        : null
+  const status = !writeup ? 'idle' : (current?.status ?? 'loading')
+  const error = current?.error ?? null
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -28,15 +39,9 @@ export default function WriteupModal({ writeup, onClose }) {
 
   useEffect(() => {
     if (!writeup) return undefined
-
-    const cached = cache.get(writeup.path)
-    if (cached) {
-      setState({ status: 'ready', text: cached, error: null })
-      return undefined
-    }
+    if (cache.has(writeup.path)) return undefined
 
     const controller = new AbortController()
-    setState({ status: 'loading', text: '', error: null })
 
     fetch(writeup.url, { signal: controller.signal })
       .then((response) => {
@@ -45,11 +50,15 @@ export default function WriteupModal({ writeup, onClose }) {
       })
       .then((text) => {
         cache.set(writeup.path, text)
-        setState({ status: 'ready', text, error: null })
+        setResult({ path: writeup.path, status: 'ready', text })
       })
-      .catch((error) => {
-        if (error.name === 'AbortError') return
-        setState({ status: 'error', text: '', error: error.message })
+      .catch((fetchError) => {
+        if (fetchError.name === 'AbortError') return
+        setResult({
+          path: writeup.path,
+          status: 'error',
+          error: fetchError.message,
+        })
       })
 
     return () => controller.abort()
@@ -88,23 +97,23 @@ export default function WriteupModal({ writeup, onClose }) {
           </div>
 
           <div className="writeup__body">
-            {state.status === 'loading' ? (
+            {status === 'loading' ? (
               <p className="writeup__status">
                 &gt; carregando write-up <span className="blink">_</span>
               </p>
             ) : null}
 
-            {state.status === 'error' ? (
+            {status === 'error' ? (
               <p className="writeup__status writeup__status--error">
-                &gt; não foi possível carregar o arquivo ({state.error}).{' '}
+                &gt; não foi possível carregar o arquivo ({error}).{' '}
                 <a href={writeup.repoUrl} target="_blank" rel="noreferrer noopener">
                   Abrir no GitHub.
                 </a>
               </p>
             ) : null}
 
-            {state.status === 'ready' ? (
-              <Markdown dir={writeup.dir}>{state.text}</Markdown>
+            {status === 'ready' ? (
+              <Markdown dir={writeup.dir}>{current.text}</Markdown>
             ) : null}
           </div>
 
