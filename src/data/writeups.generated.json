@@ -1,0 +1,28 @@
+{
+  "repo": "m4rco0/write-ups",
+  "branch": "HEAD",
+  "items": [
+    {
+      "slug": "picoctf-easy-logon-solution",
+      "title": "Logon",
+      "platform": "picoCTF",
+      "difficulty": "easy",
+      "path": "picoCTF/easy/logon/solution.md",
+      "dir": "picoCTF/easy/logon",
+      "size": 633,
+      "url": "https://raw.githubusercontent.com/m4rco0/write-ups/HEAD/picoCTF/easy/logon/solution.md",
+      "repoUrl": "https://github.com/m4rco0/write-ups/blob/HEAD/picoCTF/easy/logon/solution.md"
+    },
+    {
+      "slug": "tryhackme-easy-blue",
+      "title": "Blue",
+      "platform": "TryHackMe",
+      "difficulty": "easy",
+      "path": "tryhackme/Easy/Blue.md",
+      "dir": "tryhackme/Easy",
+      "size": 1422,
+      "url": "https://raw.githubusercontent.com/m4rco0/write-ups/HEAD/tryhackme/Easy/Blue.md",
+      "repoUrl": "https://github.com/m4rco0/write-ups/blob/HEAD/tryhackme/Easy/Blue.md"
+    }
+  ]
+}
