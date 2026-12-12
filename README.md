@@ -23,6 +23,18 @@ npm run build
 npm run preview
 ```
 
+## Publicando no GitHub Pages
+
+Publique o site para criar/atualizar a branch `gh-pages`:
+
+```bash
+npm run deploy
+```
+
+Depois, no repositório, abra **Settings → Pages** e configure a publicação pela
+branch `gh-pages`, pasta `/(root)`. O comando cria o build e publica `dist`; o site
+ficará em <https://m4rco0.github.io/m4rco0_portifolio/>.
+
 ## Seções
 
 A página é única e rolável, com navegação fixa que troca a seção visível via scroll suave:
