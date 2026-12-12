@@ -37,15 +37,6 @@ No repositório, abra **Settings → Pages** e defina **Source** como
 > `index.html` do código-fonte, com `/src/main.jsx` e `%BASE_URL%` sem processar,
 > resultando em tela branca.
 
-Alternativa manual (branch `gh-pages`):
-
-```bash
-npm run deploy
-```
-
-Depois configure **Settings → Pages** para publicar a branch `gh-pages`, pasta
-`/(root)`.
-
 ## Seções
 
 A página é única e rolável, com navegação fixa que troca a seção visível via scroll suave:
