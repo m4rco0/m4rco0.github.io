@@ -1,12 +1,13 @@
 {
   "name": "m4rco0-portfolio",
   "private": true,
-  "homepage": "https://m4rco0.github.io/m4rco0_portifolio/",
+  "homepage": "https://m4rco0.github.io/",
   "version": "1.0.0",
   "description": "Portfólio pessoal de cibersegurança em formato zine.",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "writeups:sync": "node scripts/sync-writeups.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist -b gh-pages",
     "build": "vite build",

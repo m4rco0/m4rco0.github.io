@@ -25,15 +25,26 @@ npm run preview
 
 ## Publicando no GitHub Pages
 
-Publique o site para criar/atualizar a branch `gh-pages`:
+O deploy é feito pelo workflow **`.github/workflows/deploy.yml`**: a cada push na
+`main`, o GitHub Actions roda `npm ci`, sincroniza os write-ups, executa
+`npm run build` e publica o conteúdo de `dist`.
+
+No repositório, abra **Settings → Pages** e defina **Source** como
+**GitHub Actions**. O site fica em <https://m4rco0.github.io/> e o `base` do Vite
+é `/` (sobrescreva com `BASE_PATH` se precisar publicar em uma subpasta).
+
+> Não use **Deploy from a branch** apontando para a `main`: o Pages serviria o
+> `index.html` do código-fonte, com `/src/main.jsx` e `%BASE_URL%` sem processar,
+> resultando em tela branca.
+
+Alternativa manual (branch `gh-pages`):
 
 ```bash
 npm run deploy
 ```
 
-Depois, no repositório, abra **Settings → Pages** e configure a publicação pela
-branch `gh-pages`, pasta `/(root)`. O comando cria o build e publica `dist`; o site
-ficará em <https://m4rco0.github.io/m4rco0_portifolio/>.
+Depois configure **Settings → Pages** para publicar a branch `gh-pages`, pasta
+`/(root)`.
 
 ## Seções
 
@@ -64,6 +75,22 @@ Tudo fica em **`src/data/content.js`**:
 
 Para adicionar um projeto, inclua um objeto em `projects` com `preview: 'scan'` ou `preview: 'rebellion'`. As prévias e legendas ficam em `src/components/ProjectPreview.jsx`.
 
+## Write-ups
+
+A seção de projetos lista os write-ups em markdown do repositório
+[`m4rco0/write-ups`](https://github.com/m4rco0/write-ups). O manifesto é gerado
+a partir da API do GitHub:
+
+```bash
+npm run writeups:sync
+```
+
+O resultado fica em `src/data/writeups.generated.json` (arquivo versionado). Em
+runtime, o markdown é buscado direto de `raw.githubusercontent.com` e renderizado
+com `react-markdown` + `remark-gfm` em um `<dialog>`; imagens e links relativos
+são resolvidos para o repositório. O build do CI também roda o sync — se a API
+falhar, o manifesto existente é mantido.
+
 ## Assets
 
 - `src/assets/fundo-zine.webp` — fundo full-screen otimizado (gerado a partir de `Fundo-dmc.jpeg`).
@@ -84,11 +111,14 @@ Para adicionar um projeto, inclua um objeto em `projects` com `preview: 'scan'` 
 ## Estrutura
 
 ```
+.github/workflows/    deploy do Pages
+scripts/              sync dos write-ups
 public/               favicon e robots.txt
 src/
   assets/             fundo, retrato, capturas dos projetos e ícones
   components/         Header, Hero, About, Projects, Arsenal, Contact, Footer e peças de UI
   data/content.js     todo o conteúdo editável
+  data/writeups.generated.json  manifesto gerado pelo sync
   lib/useReveal.js    revelação progressiva no scroll
   styles/             app.css e cursor.css
   index.css           tokens, reset e utilitários
