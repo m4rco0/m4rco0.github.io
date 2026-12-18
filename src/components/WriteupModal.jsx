@@ -1,8 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 import Markdown from './Markdown'
+import tryhackmeLogo from '../assets/tech/Tryhackme-.svg'
+import hacktheboxLogo from '../assets/tech/hack-the-box.svg'
+import picoctfLogo from '../assets/tech/picoctf.svg'
 
 const cache = new Map()
 const TITLE_ID = 'writeup-title'
+
+const PLATFORM_LOGOS = {
+  tryhackme: tryhackmeLogo,
+  hackthebox: hacktheboxLogo,
+  picoctf: picoctfLogo,
+}
+
+const PLATFORM_DOMAINS = {
+  tryhackme: 'tryhackme.com',
+  hackthebox: 'hackthebox.com',
+  picoctf: 'picoctf.org',
+  vulnhub: 'vulnhub.com',
+}
+
+function platformLogo(platform = '') {
+  const key = platform.toLowerCase().replace(/[^a-z0-9]/g, '')
+  if (PLATFORM_LOGOS[key]) return PLATFORM_LOGOS[key]
+  const domain = PLATFORM_DOMAINS[key]
+  return domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=64` : null
+}
 
 export default function WriteupModal({ writeup, onClose }) {
   const dialogRef = useRef(null)
@@ -89,7 +112,19 @@ export default function WriteupModal({ writeup, onClose }) {
 
           <div className="writeup__head">
             <p className="writeup__meta">
-              {writeup.platform}
+              {platformLogo(writeup.platform) ? (
+                <img
+                  className="writeup__logo"
+                  src={platformLogo(writeup.platform)}
+                  alt=""
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
+              <span className="writeup__platform">{writeup.platform}</span>
               {writeup.difficulty ? ` / ${writeup.difficulty}` : ''}
               <span> / markdown</span>
             </p>

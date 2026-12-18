@@ -32,7 +32,18 @@ export default function Contact() {
                   <li key={profile.name}>
                     <a href={profile.href} target="_blank" rel="noopener noreferrer">
                       <span className="contact__profile-main">
-                        <span className="contact__logo" aria-hidden="true">{profile.mark}</span>
+                        {profile.logo ? (
+                          <img
+                            className="contact__logo"
+                            src={profile.logo}
+                            alt=""
+                            aria-hidden="true"
+                            width="32"
+                            height="32"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : null}
                         {profile.name}
                       </span>
                       <span className="contact__external" aria-hidden="true">↗</span>
@@ -49,7 +60,18 @@ export default function Contact() {
                   <li key={profile.name}>
                     <a href={profile.href} target="_blank" rel="noopener noreferrer">
                       <span className="contact__profile-main">
-                        <span className="contact__logo" aria-hidden="true">{profile.mark}</span>
+                        {profile.logo ? (
+                          <img
+                            className="contact__logo"
+                            src={profile.logo}
+                            alt=""
+                            aria-hidden="true"
+                            width="32"
+                            height="32"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : null}
                         {profile.name}
                       </span>
                       <span className="contact__external" aria-hidden="true">↗</span>

@@ -1,3 +1,9 @@
+import tryhackmeLogo from '../assets/tech/Tryhackme-.svg'
+import cylabsLogo from '../assets/tech/cylab_shield.svg'
+import hacktheboxLogo from '../assets/tech/hack-the-box.svg'
+import linkedinLogo from '../assets/tech/linkedin.svg'
+import githubLogo from '../assets/tech/github.svg'
+
 // ============================================================
 //  CONTEÚDO DO PORTFÓLIO
 //  Edite este arquivo para trocar textos, links e projetos.
@@ -139,20 +145,20 @@ export const contact = {
   heading: 'Vamos conversar?',
   text: 'Projetos, cibersegurança e desenvolvimento web.',
   ctfPlatforms: [
-    { name: 'TryHackMe', mark: 'THM', href: 'https://tryhackme.com/p/M4rco' },
-    { name: 'CyLabs', mark: 'CY', href: 'https://learn.cylabacademy.org/users/kaskafta' },
+    { name: 'TryHackMe', logo: tryhackmeLogo, href: 'https://tryhackme.com/p/M4rco' },
+    { name: 'CyLabs', logo: cylabsLogo, href: 'https://learn.cylabacademy.org/users/kaskafta' },
     {
       name: 'Hack The Box',
-      mark: 'HTB',
+      logo: hacktheboxLogo,
       href: 'https://profile.hackthebox.com/profile/019dd069-fe36-7346-b92d-2ef7dc23d361',
     },
   ],
   socialProfiles: [
     {
       name: 'LinkedIn',
-      mark: 'in',
+      logo: linkedinLogo,
       href: 'https://www.linkedin.com/in/marco-ant%C3%B4nio-69931b190/',
     },
-    { name: 'GitHub', mark: 'GH', href: site.github },
+    { name: 'GitHub', logo: githubLogo, href: site.github },
   ],
 }

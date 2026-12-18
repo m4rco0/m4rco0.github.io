@@ -1,10 +1,33 @@
 import { useState } from 'react'
 import { projects, projectsMeta } from '../data/content'
 import writeupManifest from '../data/writeups.generated.json'
+import tryhackmeLogo from '../assets/tech/Tryhackme-.svg'
+import hacktheboxLogo from '../assets/tech/hack-the-box.svg'
+import picoctfLogo from '../assets/tech/picoctf.svg'
 import Panel from './Panel'
 import ProjectPreview from './ProjectPreview'
 import SectionHead from './SectionHead'
 import WriteupModal from './WriteupModal'
+
+const PLATFORM_LOGOS = {
+  tryhackme: tryhackmeLogo,
+  hackthebox: hacktheboxLogo,
+  picoctf: picoctfLogo,
+}
+
+const PLATFORM_DOMAINS = {
+  tryhackme: 'tryhackme.com',
+  hackthebox: 'hackthebox.com',
+  picoctf: 'picoctf.org',
+  vulnhub: 'vulnhub.com',
+}
+
+function platformLogo(platform = '') {
+  const key = platform.toLowerCase().replace(/[^a-z0-9]/g, '')
+  if (PLATFORM_LOGOS[key]) return PLATFORM_LOGOS[key]
+  const domain = PLATFORM_DOMAINS[key]
+  return domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=64` : null
+}
 
 export default function Projects() {
   const [activeWriteup, setActiveWriteup] = useState(null)
@@ -88,7 +111,19 @@ export default function Projects() {
                       </span>
                       <span className="writeup-item__title">{writeup.title}</span>
                       <span className="writeup-item__meta">
-                        {writeup.platform}
+                        {platformLogo(writeup.platform) ? (
+                          <img
+                            className="writeup-item__logo"
+                            src={platformLogo(writeup.platform)}
+                            alt=""
+                            aria-hidden="true"
+                            width="16"
+                            height="16"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : null}
+                        <span className="writeup-item__platform">{writeup.platform}</span>
                         {writeup.difficulty ? ` / ${writeup.difficulty}` : ''}
                       </span>
                       <span className="writeup-item__arrow" aria-hidden="true">

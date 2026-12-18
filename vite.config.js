@@ -7,5 +7,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   // eslint-disable-next-line no-undef
   base: process.env.BASE_PATH ?? '/',
+  build: {
+    // SVGs pequenos viram data URI e alguns quebram ao serem usados em <img>.
+    assetsInlineLimit: 0,
+  },
   plugins: [react()],
 })
