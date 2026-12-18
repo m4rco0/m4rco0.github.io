@@ -10,18 +10,54 @@ export default function Contact() {
 
         <Panel command={contact.command} id={contact.id} className="panel--contact" data-reveal>
           <div className="contact">
-            <div>
-              <h3 className="contact__heading">{contact.heading}</h3>
-              <p className="contact__text">{contact.text}</p>
+            <div className="contact__intro">
+              <div>
+                <h3 className="contact__heading">{contact.heading}</h3>
+                <p className="contact__text">{contact.text}</p>
+              </div>
+
+              <a
+                className="contact__link"
+                href={`mailto:${site.email}`}
+                aria-label={`Enviar e-mail para ${site.brand} (${site.email})`}
+              >
+                [ e-mail ]
+              </a>
             </div>
 
-            <a
-              className="contact__link"
-              href={`mailto:${site.email}`}
-              aria-label={`Enviar e-mail para ${site.brand} (${site.email})`}
-            >
-              [ {site.brand} ]
-            </a>
+            <div className="contact__group">
+              <h4 className="contact__group-title">CTFs / Plataformas</h4>
+              <ul className="contact__profiles" aria-label="Perfis em plataformas de CTF">
+                {contact.ctfPlatforms.map((profile) => (
+                  <li key={profile.name}>
+                    <a href={profile.href} target="_blank" rel="noopener noreferrer">
+                      <span className="contact__profile-main">
+                        <span className="contact__logo" aria-hidden="true">{profile.mark}</span>
+                        {profile.name}
+                      </span>
+                      <span className="contact__external" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="contact__group">
+              <h4 className="contact__group-title">Redes sociais</h4>
+              <ul className="contact__profiles" aria-label="Perfis em redes sociais">
+                {contact.socialProfiles.map((profile) => (
+                  <li key={profile.name}>
+                    <a href={profile.href} target="_blank" rel="noopener noreferrer">
+                      <span className="contact__profile-main">
+                        <span className="contact__logo" aria-hidden="true">{profile.mark}</span>
+                        {profile.name}
+                      </span>
+                      <span className="contact__external" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Panel>
       </div>

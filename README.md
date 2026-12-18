@@ -44,10 +44,10 @@ A página é única e rolável, com navegação fixa que troca a seção visíve
 | Seção    | Conteúdo                                                        |
 | -------- | --------------------------------------------------------------- |
 | Home     | apresentação, rank "Iniciante" e painel de arte ASCII            |
-| Sobre    | perfil, retrato e formação acadêmica                             |
+| Sobre    | perfil, retrato, formação acadêmica e foco em CTFs               |
 | Projetos | Simple Scan e Rebellion, com capturas reais dos projetos         |
 | Arsenal  | tecnologias (Python, Go, Docker, Flask, Linux, Insomnia) e interesses |
-| Contato  | chamada final e link de e-mail                                   |
+| Contato  | chamada final, e-mail e links separados entre plataformas de CTF e redes sociais |
 
 ## Personalizando o conteúdo
 
@@ -62,7 +62,7 @@ Tudo fica em **`src/data/content.js`**:
 | `projects`        | cards de projeto, stack, links e tipo de prévia             |
 | `projectsMeta`    | meta label da seção de projetos                             |
 | `arsenal`         | tecnologias e áreas de interesse                            |
-| `contact`         | textos da chamada final                                     |
+| `contact`         | textos da chamada final, plataformas de CTF e redes sociais   |
 
 Para adicionar um projeto, inclua um objeto em `projects` com `preview: 'scan'` ou `preview: 'rebellion'`. As prévias e legendas ficam em `src/components/ProjectPreview.jsx`.
 

@@ -1265,10 +1265,16 @@
 
 .contact {
   display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--pad);
+}
+
+.contact__intro {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: var(--pad);
 }
 
 .contact__heading {
@@ -1298,6 +1304,73 @@
 .contact__link:hover {
   color: #fff;
   border-color: #fff;
+}
+
+.contact__profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__group-title {
+  margin-bottom: 10px;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.contact__profiles a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.015);
+  font-size: 0.72rem;
+  color: var(--muted);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.contact__profiles a:hover {
+  color: var(--red-bright);
+  border-color: rgba(255, 81, 100, 0.35);
+  background: rgba(232, 69, 91, 0.06);
+}
+
+.contact__profile-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact__logo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 81, 100, 0.25);
+  background: rgba(232, 69, 91, 0.08);
+  font-family: var(--sans);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--red-bright);
+}
+
+.contact__external {
+  flex: none;
+  color: var(--red);
 }
 
 /* ---------- Footer ---------- */
@@ -1522,10 +1595,18 @@
   }
 
   .contact {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 18px;
     padding: 20px;
+  }
+
+  .contact__intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact__profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site-footer__inner {

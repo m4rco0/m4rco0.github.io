@@ -45,7 +45,7 @@ export const about = {
     command: 'cat perfil.txt',
     id: '01.A',
     heading: `Oi, eu sou ${site.name}.`,
-    body: 'Estudante de Engenharia da Computação, com foco em redes, back-end e segurança. CTF player nas horas vagas.',
+    body: 'Estudante de Engenharia da Computação, com foco em redes, back-end e segurança. Pratico CTFs em plataformas como TryHackMe, CyLabs e Hack The Box para desenvolver minhas habilidades em segurança.',
     imageCaption: 'Dante / DMC',
     imageAlt: 'Retrato artístico de Dante, de Devil May Cry, em preto, branco e vermelho',
   },
@@ -138,4 +138,21 @@ export const contact = {
   id: 'Vol. 01 / EOF',
   heading: 'Vamos conversar?',
   text: 'Projetos, cibersegurança e desenvolvimento web.',
+  ctfPlatforms: [
+    { name: 'TryHackMe', mark: 'THM', href: 'https://tryhackme.com/p/M4rco' },
+    { name: 'CyLabs', mark: 'CY', href: 'https://learn.cylabacademy.org/users/kaskafta' },
+    {
+      name: 'Hack The Box',
+      mark: 'HTB',
+      href: 'https://profile.hackthebox.com/profile/019dd069-fe36-7346-b92d-2ef7dc23d361',
+    },
+  ],
+  socialProfiles: [
+    {
+      name: 'LinkedIn',
+      mark: 'in',
+      href: 'https://www.linkedin.com/in/marco-ant%C3%B4nio-69931b190/',
+    },
+    { name: 'GitHub', mark: 'GH', href: site.github },
+  ],
 }
